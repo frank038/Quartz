@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-VERSION = "0.9.3"
+VERSION = "0.9.4"
 ENAME = "Quartz"
 ESITE = "https://github.com/frank038/Quartz"
 
@@ -195,6 +195,14 @@ class MainWindow(Adw.ApplicationWindow):
             pass
         self.connect("destroy", self.on_this_close)
         # self.connect("show", self.on_this_show)
+        # notify::is-active
+        self.connect("notify::is-active", self.on_is_active)
+    
+    def on_is_active(self, _w, spec):
+        if _w.is_active():
+            i_sw = self._notebook.get_current_page()
+            _sw = self._notebook.get_nth_page(i_sw)
+            _sw.terminal.grab_focus()
     
     # def on_this_show(self, _w):
         # pass
@@ -553,6 +561,12 @@ class ScrolWin(Gtk.ScrolledWindow):
         self.terminal.connect("child-exited", self.on_child_exited)
         # self.terminal.connect("resize-window", self.on_terminal_resized)
         self.terminal.connect("realize", self.terminal_shown)
+        #
+        # self.focus_controller = Gtk.EventControllerFocus()
+        # def on_focus_leave(controller):
+            # self.terminal.grab_focus()
+        # self.focus_controller.connect("leave", on_focus_leave)
+        # self.terminal.add_controller(self.focus_controller)
         #
         self.on_create_notebook_label(self._path)
         #
