@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-VERSION = "0.9.5"
+VERSION = "0.9.6"
 ENAME = "Quartz"
 ESITE = "https://github.com/frank038/Quartz"
 
@@ -674,8 +674,11 @@ class ScrolWin(Gtk.ScrolledWindow):
     
     def on_termprop_changed(self, terminal, _prop):
         _name = terminal.get_termprop_string(_prop)
-        self._lbl.set_label(_name[0])
-        self._path = os.path.expanduser(_name[0].split(": ")[1])
+        try:
+            self._lbl.set_label(_name[0])
+            self._path = os.path.expanduser(_name[0].split(": ")[1])
+        except:
+            pass
         
     # _type: 1 increase - -1 decrease
     def on_font_changed(self, terminal, _type):
