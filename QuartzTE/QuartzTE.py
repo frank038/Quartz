@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-VERSION = "0.9.4"
+VERSION = "0.9.5"
 ENAME = "Quartz"
 ESITE = "https://github.com/frank038/Quartz"
 
@@ -123,6 +123,13 @@ class MainWindow(Adw.ApplicationWindow):
         self.set_title(ENAME)
         global self_main
         self_main = self
+        #
+        self.css_provider = Gtk.CssProvider()
+        self.css_provider.load_from_string("#term {border: 4px solid black; border-radius: 0 0 14px 14px;}")
+        Gtk.StyleContext.add_provider_for_display(
+            Gdk.Display.get_default(),
+            self.css_provider,
+            Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         #
         self.headerbar = Gtk.HeaderBar.new()
         self.headerbar.set_show_title_buttons(True)
@@ -543,6 +550,7 @@ class ScrolWin(Gtk.ScrolledWindow):
         self.propagate_natural_width = 1
         #
         self.terminal = Vte.Terminal.new()
+        self.terminal.set_name("term")
         self.set_child(self.terminal)
         #
         _color_fore = Gdk.RGBA()
